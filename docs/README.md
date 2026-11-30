@@ -6,6 +6,7 @@
 | [GETTING_STARTED.md](GETTING_STARTED.md) | You want to install and run the tool, step by step. |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | You want to know how it is built and why. |
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | You want deadlines, what is done, and what is open. |
+| [../PROJECT_BRIEF_FOR_AI.md](../PROJECT_BRIEF_FOR_AI.md) | You want one file that explains the whole project to a person or an AI. |
 | [PROJECT_LOG.md](PROJECT_LOG.md) | You want to know what was done, when, and why. |
 | [NEW_PC.md](NEW_PC.md) | You are moving to another computer. |
 | [DEMO_SCRIPT.md](DEMO_SCRIPT.md) | You are showing or recording the tool. |

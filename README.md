@@ -1,6 +1,9 @@
 # Weather, air quality and weekly A&E attendance in Glasgow
 
 ## Start here with Claude Code (new computer or new session)
+Using another AI (ChatGPT or any assistant that cannot open this folder)? Give it the single file
+[`PROJECT_BRIEF_FOR_AI.md`](PROJECT_BRIEF_FOR_AI.md): proposal, what changed, results, what is ready, what was handed over.
+
 Open this folder, start `claude`, and paste this prompt:
 
 ```
