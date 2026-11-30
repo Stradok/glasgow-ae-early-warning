@@ -1,5 +1,48 @@
 # Weather, air quality and weekly A&E attendance in Glasgow
 
+## Start here with Claude Code (new computer or new session)
+Open this folder, start `claude`, and paste this prompt:
+
+```
+You are taking over this project. Read before you change or run anything.
+
+1. Read in this order:
+   - CLAUDE.md                     the rules; follow them
+   - docs/PROJECT_STATUS.md        what is done and what is open (the current position)
+   - docs/PROJECT_LOG.md           what was done, when, and why
+   - docs/NEW_PC.md                setting up on this computer
+   - docs/HANDOVER.md              taking over, known gaps
+   - docs/ARCHITECTURE.md          how it is built and why
+   - analysis/RESULTS.md           results and every caveat
+   - prototype/README.md           the tool's commands, rules and limits
+   - report/final_report_PLAN.md   only when working on the final report
+
+2. What is what:
+   - analysis/                     data, models, evaluation, figures, tests; numbers come from analysis/results/
+   - prototype/                    the early-warning tool (command line and local web page) and its tests
+   - report/                       interim report; final/ is an empty skeleton of the final report;
+                                   final_report_results_DRAFT.tex is an AI-assisted draft the student must rewrite
+   - docs/                         guides, status, log, ethics evidence, DEMO_SCRIPT.md
+   - docs/submissions/             what was handed over as the initial prototype (zip is on the GitHub release)
+   - docs/video/                   video knowledge, narration and build files (some statements are out of date: see its README)
+   - Private repository Stradok/glasgow-ae-private (owner only): ethics forms, university papers, videos, message drafts,
+     global Claude instructions and old chat history. Ask the owner before cloning or reading it.
+
+3. Older files record the past (interim report, progress_report.pdf, video files). If they disagree with
+   docs/PROJECT_STATUS.md, trust PROJECT_STATUS.md, and tell me about the difference.
+
+4. Rules that must hold: this repository is public, so add no private material. Do not commit, push, delete or overwrite
+   without my approval. Do not create officer accounts or print passwords. Do not run `make reproduce` unless I ask.
+   Do not draft report text for submission until I confirm the module's AI category (G, N or S) and what it allows.
+   Never describe the tool as clinically validated or endorsed by Public Health Scotland or the NHS.
+
+5. Then check `git status` and `git log --oneline -5`, compare today's date with the deadlines in PROJECT_STATUS.md,
+   and give me a short summary: current state, what is open, what is overdue. Ask me what to do next.
+   If I ask you to set up the project: `make setup`, then `make test`
+   (expected: 18 passed, 112 / 112 numbers confirmed, 97 passed). Show the real output.
+```
+
+## About the project
 Honours project MHW225671 (student: Muhammad Ahmer Khalid). **Status (30 Nov 2026):** analysis and prototype are finished and tested
 (18 + 97 tests, 112 of 112 quoted numbers confirmed); the final report is still to be written. It asks whether weather and air-quality data improve one-week-ahead
 forecasts of A&E attendance at Glasgow hospitals (QEUH, GRI, and RHC as a secondary site), and builds a prototype early-warning
