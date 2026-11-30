@@ -5,7 +5,7 @@
 |---|---|
 | This public repository (`Stradok/glasgow-ae-early-warning`) | All code, tests, data used by the study, reports, documentation, video scripts |
 | Its `initial-prototype` release | The exact prototype package (`Prototype.zip`) |
-| Private repository `Stradok/glasgow-ae-private` (owner only) | Ethics forms, university papers, old archives, videos, message drafts |
+| Private repository `Stradok/glasgow-ae-private` (owner only) | Ethics forms, university papers, old archives, videos, message drafts, global Claude instructions and Claude Code history |
 | Nowhere on GitHub (on purpose) | See section 4 |
 
 ## 2. Set up
@@ -37,8 +37,9 @@ will not be published by accident.
 | Re-pulled live data (`prototype/data/`) | `make refresh`. |
 | Python environment (`analysis/.venv`) | `make setup`. |
 | Other students' sample reports | Not copied, because they are other people's work. Download again from GCU Learn. |
-| Claude Code chat history on the old computer | Not copied. `CLAUDE.md`, `PROJECT_LOG.md` and `PROJECT_STATUS.md` carry the knowledge. |
 
 ## 5. Continue with Claude Code
 Open the cloned folder and start Claude Code. It reads `CLAUDE.md`. Ask it to read `docs/PROJECT_STATUS.md` and
 `docs/PROJECT_LOG.md` before doing anything.
+The old chat history and global instructions are in the private repository's `claude/` folder, with restore steps (resuming the
+history on another computer has not been tested).
