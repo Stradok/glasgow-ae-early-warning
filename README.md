@@ -1,6 +1,6 @@
 # Weather, air quality and weekly A&E attendance in Glasgow
 
-Honours project MHW225671 (student: Muhammad Ahmer Khalid). **Status (22 Nov 2026):** analysis and prototype are finished and tested
+Honours project MHW225671 (student: Muhammad Ahmer Khalid). **Status (30 Nov 2026):** analysis and prototype are finished and tested
 (18 + 97 tests, 112 of 112 quoted numbers confirmed); the final report is still to be written. It asks whether weather and air-quality data improve one-week-ahead
 forecasts of A&E attendance at Glasgow hospitals (QEUH, GRI, and RHC as a secondary site), and builds a prototype early-warning
 tool in which a named officer approves every alert. Decision support only: not clinically validated, predictive not causal.
@@ -11,7 +11,7 @@ tool in which a named officer approves every alert. Decision support only: not c
 | `analysis/` | Data pipeline, models (GAM, XGBoost), rolling-origin evaluation, robustness and forecast-weather experiments, figures, tables, 18 tests. **Start with `analysis/RESULTS.md`.** |
 | `prototype/` | The early-warning tool: forecast, low/medium/high risk class, drivers, officer approval with a tamper-evident log; command line and a local web page with login and a guided tour. 97 tests. See `prototype/README.md`. |
 | `report/` | Interim report (LaTeX, PDF, Word), a plan and a compilable skeleton for the final report (`final_report_PLAN.md`, `final/`), and a draft results chapter. |
-| `docs/` | Guides and status: **start with `docs/HANDOVER.md`** (taking over) or `docs/GETTING_STARTED.md` (running it). Index in `docs/README.md`. |
+| `docs/` | Guides and status: **start with `docs/HANDOVER.md`** (taking over) or `docs/GETTING_STARTED.md` (running it). Project log, new-computer guide, demo script, submitted prototype and video files: index in `docs/README.md`. |
 
 ## Headline results (146 test weeks, 7 Jan 2024 to 18 Oct 2026; details and caveats in `analysis/RESULTS.md`)
 - A GAM with weather beats repeating last week's attendance: 22.5% lower error at QEUH, 16.0% at GRI (Holm-corrected p < 0.001).

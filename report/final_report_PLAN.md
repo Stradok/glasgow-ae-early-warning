@@ -32,7 +32,7 @@ Marks: Execution 45, Evaluation/Discussion/Conclusion/Further Work 25, Literatur
 - Include proof that the data terms allow the use and that the data is aggregated (ethics guide, question 7).
 
 ## Open decisions before writing
-1. AI-writing policy (Study Guide chapter 11, Code of Student Conduct).
+1. AI category of the assessment (GCU: G, N or S), plus Study Guide chapter 11 and the Code of Student Conduct.
 2. Ethics Decision Tool outcome, and the supervisor's view on the "NHS" exclusion.
 3. Supervisor sign-offs listed in `docs/PROJECT_STATUS.md`.
 4. SDGs to align to (suggest discussing with the supervisor).

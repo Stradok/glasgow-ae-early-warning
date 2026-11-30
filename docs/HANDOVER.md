@@ -1,7 +1,7 @@
 # Handover: read this first
 
 For the teammate who will take over the documentation. The code and analysis are finished and tested. What remains is
-mostly writing, sign-offs, and things only the student can do. Date of this note: 17 November 2026; updated 24 November 2026 (final report is about 10,000 words; ethics guide read).
+mostly writing, sign-offs, and things only the student can do. Date of this note: 17 November 2026; updated 30 November 2026. For the latest open items see [PROJECT_STATUS.md](PROJECT_STATUS.md); for history see [PROJECT_LOG.md](PROJECT_LOG.md); to move computers see [NEW_PC.md](NEW_PC.md).
 
 ## 1. Get running (15 minutes)
 
@@ -28,7 +28,7 @@ recorded presentation 15 Apr 2027 (3pm).
 
 | # | Task | Notes |
 |---|---|---|
-| 1 | Prototype hand-in and demo | The student must run it, understand it, and demo it. You can help rehearse using `make demo`. |
+| 1 | Confirm the prototype hand-in, and be ready to demo | The package is described in `submissions/initial-prototype/`. Rehearse with `make demo` and [DEMO_SCRIPT.md](DEMO_SCRIPT.md). The 27 Nov deadline has passed. |
 | 2 | Final report, about 10,000 words (9,000 to 11,000; over 11,000 loses 10% of the mark) | Abstract, contents, figures, tables, references and appendices are not counted. Only the results chapter has a draft. Plan: `report/final_report_PLAN.md`. (The 4,000-word limit was the interim report's.) |
 | 3 | Update the report's introduction, literature and methods | List below. |
 | 4 | Read the key papers in full | So far only abstracts were read. See `report/sources_verification.md`. |
@@ -46,7 +46,7 @@ recorded presentation 15 Apr 2027 (3pm).
 
 ## 4. Rules that matter
 
-1. **Check the university's rules on AI-assisted writing before writing or pasting anything into the report.** Part of the
+1. **Find the module's AI category (G, N or S) before writing or pasting anything into the report.** Part of the
    code, analysis and draft text in this repository was produced with AI assistance. The report's declaration says the
    work is the student's own. The student must read the policy and disclose as it requires. Do not paste
    draft text into the final report unread; rewrite it in the student's own words and make sure the student can explain it.
@@ -66,6 +66,8 @@ recorded presentation 15 Apr 2027 (3pm).
 An email from a lecturer (16 November 2026) says the ethics form stays open, that public data needs evidence that its terms
 allow the use and that it is anonymised or aggregated, and that the interim report does not bind the project to everything
 stated in it. The evidence is in [ethics_evidence.md](ethics_evidence.md). The student has to submit the application.
+The application form (read 24 November) leads to "approval required" for this project, because it asks about public datasets and
+AI tools. A filled, unsigned draft was handed over; details are in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## 6. Known gaps in the code (be honest about them in documents)
 
@@ -88,4 +90,4 @@ stated in it. The evidence is in [ethics_evidence.md](ethics_evidence.md). The s
 | `analysis/` | The study. Start with `RESULTS.md` |
 | `prototype/` | The tool. See `README.md` there |
 | `report/` | Interim report, final-report draft, references, checks |
-| `archive/`, `docs/admin/` | Local only, git-ignored: module papers and old material |
+| `archive/`, `docs/admin/` | Git-ignored: module papers and old material. Kept in the owner's private repository. |

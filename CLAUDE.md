@@ -1,7 +1,8 @@
 # Project guide for Claude Code
 
 Honours project MHW225671: forecasting weekly A&E attendance in Glasgow from weather, plus a human-approved early-warning
-prototype. Read `docs/HANDOVER.md` first, then `docs/ARCHITECTURE.md`.
+prototype. Read `docs/HANDOVER.md` first, then `docs/ARCHITECTURE.md`. Current open items: `docs/PROJECT_STATUS.md`; history:
+`docs/PROJECT_LOG.md`; setting up another computer: `docs/NEW_PC.md`.
 
 ## Set up and run (do this when asked to "set up the project")
 1. Check the machine: Linux or macOS, `python3`, `make`. Windows is not supported. Say so if something is missing.
@@ -21,8 +22,9 @@ prototype. Read `docs/HANDOVER.md` first, then `docs/ARCHITECTURE.md`.
 - The report carries the student's name and ID. The repository is public by the student's choice; do not publish the report anywhere else, and do not make further personal details public.
 - Numbers in documents come from `analysis/results/`; `make test` checks the ones in `analysis/RESULTS.md`. Do not run
   `make reproduce` unless asked: it rewrites the results.
-- Report text submitted by the student must be the student's own words. The university's AI-writing policy has not been
-  checked yet. Do not draft report text for submission until the user confirms what the policy allows.
+- Report text submitted by the student must be the student's own words. GCU labels each assessment G (AI guided), N (AI not
+  permitted) or S (secure conditions); this module's label is not yet known. Do not draft report text for submission until the
+  user confirms the label and what it allows.
 - This is decision support, not clinical advice. Do not describe it as validated or endorsed by Public Health Scotland or the NHS.
 
 ## Layout

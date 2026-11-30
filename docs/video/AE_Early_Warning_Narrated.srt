@@ -1,0 +1,599 @@
+1
+00:00:00,450 --> 00:00:04,443
+This is A&E Pressure Early Warning, an honours project.
+
+2
+00:00:04,918 --> 00:00:08,943
+Hospital emergency departments have busy weeks and quiet weeks.
+
+3
+00:00:09,225 --> 00:00:10,709
+The question is simple.
+
+4
+00:00:10,771 --> 00:00:17,576
+Can past attendance and the weather forecast next week's A&E attendance at three Glasgow hospitals?
+
+5
+00:00:17,718 --> 00:00:22,506
+And can that forecast become an early warning that a person controls?
+
+6
+00:00:22,978 --> 00:00:27,952
+The project has two halves: a study, and a prototype tool built on it.
+
+7
+00:00:29,150 --> 00:00:32,201
+Here is what the tool does, in five steps.
+
+8
+00:00:32,661 --> 00:00:39,012
+First, it takes open data: the weekly count of A&E attendances from Public Health Scotland,
+
+9
+00:00:39,084 --> 00:00:42,404
+plus daily weather and air quality from Open-Meteo.
+
+10
+00:00:42,957 --> 00:00:47,481
+Second, a model forecasts next week's attendance for three hospitals:
+
+11
+00:00:47,633 --> 00:00:53,773
+the Queen Elizabeth University Hospital, Glasgow Royal Infirmary, and the Royal Hospital for Children.
+
+12
+00:00:54,262 --> 00:01:02,263
+Third, each forecast gets a risk label, Low, Medium or High, by comparing it with the last 52 weeks.
+
+13
+00:01:02,733 --> 00:01:10,190
+Fourth, only a High forecast creates an alert, and a named officer must approve it, or reject it with a reason.
+
+14
+00:01:10,643 --> 00:01:16,315
+Fifth, only an approved alert can be released as a message, and every step is logged.
+
+15
+00:01:16,748 --> 00:01:20,084
+The software suggests. A person decides.
+
+16
+00:01:21,283 --> 00:01:27,756
+The data is one number per hospital per week: the total of unplanned A&E attendances.
+
+17
+00:01:27,915 --> 00:01:34,202
+That gives 609 weeks, from February 2015 to October 2026.
+
+18
+00:01:34,634 --> 00:01:41,350
+The data is frozen at the week ending 18 October 2026, so the results can be reproduced.
+
+19
+00:01:41,905 --> 00:01:45,368
+The model is a GAM, a generalised additive model.
+
+20
+00:01:45,606 --> 00:01:52,150
+It is an explainable statistical model, so the tool can show how much each factor pushes the forecast.
+
+21
+00:01:52,642 --> 00:01:58,058
+It uses recent attendance, time of year, Scottish bank holidays and temperature.
+
+22
+00:01:58,629 --> 00:02:06,365
+To test it, we replayed 146 weeks, from January 2024 to October 2026.
+
+23
+00:02:06,850 --> 00:02:14,427
+Each week, the model was re-fitted on earlier weeks only, then forecast one week ahead, just as real use would.
+
+24
+00:02:14,925 --> 00:02:19,009
+Automated tests check that no forecast can see the future.
+
+25
+00:02:20,217 --> 00:02:21,688
+This is the dashboard.
+
+26
+00:02:22,024 --> 00:02:29,363
+At the top, a summary strip shows how many hospitals are High, Medium or Low, and how many alerts are waiting.
+
+27
+00:02:29,865 --> 00:02:32,245
+Below it is one card per hospital.
+
+28
+00:02:32,417 --> 00:02:37,738
+Each card shows the risk label, the forecast, and how it compares with last week.
+
+29
+00:02:38,250 --> 00:02:42,948
+A chart shows the last 52 weeks. The white dot is the forecast,
+
+30
+00:02:43,066 --> 00:02:47,256
+and the shaded bands mark the 75th and 90th percentiles.
+
+31
+00:02:47,785 --> 00:02:54,291
+Underneath, the drivers show what pushes the forecast. Red pushes it up, blue pushes it down.
+
+32
+00:02:54,511 --> 00:02:58,743
+These are patterns in past data, not proven causes.
+
+33
+00:02:59,950 --> 00:03:03,901
+Here is the real tool, running in its offline demo mode.
+
+34
+00:03:04,254 --> 00:03:09,400
+It replays the week ending 18 October 2026 as if it were the forecast.
+
+35
+00:03:09,927 --> 00:03:15,317
+The summary shows one High, no Medium, two Low, and no alerts waiting.
+
+36
+00:03:15,857 --> 00:03:22,031
+The Queen Elizabeth is Low, at 1,953, up 26 on last week.
+
+37
+00:03:22,504 --> 00:03:28,313
+The Royal Hospital for Children is Low, at 1,442, down 11.
+
+38
+00:03:28,702 --> 00:03:34,009
+And Glasgow Royal Infirmary is High, at 1,827.
+
+39
+00:03:35,217 --> 00:03:45,301
+So why is the Royal Infirmary High, when its forecast of 1,827 is almost the same as last week's 1,828?
+
+40
+00:03:45,692 --> 00:03:48,747
+Because High is about level, not change.
+
+41
+00:03:49,117 --> 00:03:53,585
+The forecast sits above the 90th percentile of the last 52 weeks.
+
+42
+00:03:53,938 --> 00:04:00,578
+In other words, it is busier than about 9 in 10 recent weeks, because last week was already very busy.
+
+43
+00:04:01,131 --> 00:04:10,144
+The biggest drivers are last week's attendance, plus 123, the week before, plus 50, and time of year, plus 23.
+
+44
+00:04:10,610 --> 00:04:12,600
+Temperature adds little this week.
+
+45
+00:04:13,039 --> 00:04:16,956
+Showing this helps a person judge whether the alert makes sense.
+
+46
+00:04:18,150 --> 00:04:19,776
+Now the human part.
+
+47
+00:04:20,197 --> 00:04:22,213
+An alert starts as pending.
+
+48
+00:04:22,540 --> 00:04:27,178
+A named, logged-in officer approves it, or rejects it with a written reason.
+
+49
+00:04:27,588 --> 00:04:33,659
+A rejection is final for that hospital and week, and an alert can be decided only once.
+
+50
+00:04:34,053 --> 00:04:36,275
+Approving does not send anything.
+
+51
+00:04:36,615 --> 00:04:41,586
+Releasing the message is a separate step, and it is only possible after approval.
+
+52
+00:04:42,012 --> 00:04:45,887
+These rules are enforced in the code and covered by tests.
+
+53
+00:04:47,083 --> 00:04:48,695
+Here it is in the tool.
+
+54
+00:04:48,890 --> 00:04:57,349
+Under Decided alerts, the Royal Infirmary alert is approved, by a test officer account used for the demo.
+
+55
+00:04:57,728 --> 00:05:01,900
+Below is the audit log. It records when the alert was created and approved, and by whom.
+
+56
+00:05:02,425 --> 00:05:08,961
+The log is append-only, and each line is hashed together with the one before it, like a chain.
+
+57
+00:05:09,137 --> 00:05:14,791
+So if someone edits the history, the integrity check fails, and decisions are blocked.
+
+58
+00:05:14,977 --> 00:05:16,638
+Here, the check has passed.
+
+59
+00:05:17,004 --> 00:05:21,743
+It will not stop a determined attacker, and the documentation says so.
+
+60
+00:05:22,950 --> 00:05:24,704
+So how well does it work?
+
+61
+00:05:24,984 --> 00:05:27,931
+Compared with simply assuming the same as last week,
+
+62
+00:05:28,089 --> 00:05:37,153
+the model with weather had a 22.5% lower average error at the Queen Elizabeth, and 16% lower at the Royal Infirmary.
+
+63
+00:05:37,706 --> 00:05:39,204
+Did the weather itself help?
+
+64
+00:05:39,875 --> 00:05:48,536
+At the Queen Elizabeth, yes: a 12.9% improvement over the same model without weather, and statistically significant.
+
+65
+00:05:49,083 --> 00:05:52,354
+At the Royal Infirmary, the result is inconclusive.
+
+66
+00:05:52,458 --> 00:05:58,669
+We also tested with real archived weather forecasts, instead of the weather that actually happened.
+
+67
+00:05:58,847 --> 00:06:05,917
+Then the Royal Infirmary's gain over last week falls to 13.2%, below the 15% target.
+
+68
+00:06:07,117 --> 00:06:12,953
+This chart shows the average error of each model, in attendances per week. Lower is better.
+
+69
+00:06:13,326 --> 00:06:19,564
+The grey bars are the simple baselines. The blue bars are the explainable models, without and with weather.
+
+70
+00:06:20,162 --> 00:06:23,787
+The orange bar is XGBoost, a machine-learning model.
+
+71
+00:06:23,944 --> 00:06:28,610
+It was no better than the explainable model, so the explainable one was kept.
+
+72
+00:06:29,167 --> 00:06:35,307
+For alerts, at the two adult hospitals, alerts caught about a third to a half of unusually busy weeks,
+
+73
+00:06:35,450 --> 00:06:38,799
+and roughly half to two-thirds of High alerts were right.
+
+74
+00:06:39,983 --> 00:06:42,557
+Here are the limits, stated plainly.
+
+75
+00:06:42,697 --> 00:06:47,068
+Alerts miss many busy weeks, so no alert does not mean all is well.
+
+76
+00:06:47,210 --> 00:06:51,407
+The link with temperature is an association, not proof of cause.
+
+77
+00:06:51,633 --> 00:06:58,557
+Warmer weeks may coincide with school terms, infection waves or events, and infections are not in the model.
+
+78
+00:06:58,798 --> 00:07:04,494
+Test-period temperatures stayed below 18 degrees, so it says nothing about heatwaves.
+
+79
+00:07:04,900 --> 00:07:07,930
+It covers one city and one test period.
+
+80
+00:07:08,079 --> 00:07:12,974
+And it is a prototype on one computer. No hospital staff have tried it.
+
+81
+00:07:13,314 --> 00:07:19,528
+It is not clinically validated, and it is not endorsed by Public Health Scotland or the NHS.
+
+82
+00:07:20,717 --> 00:07:25,833
+Finally, how the project was done, from the original idea to the final tool.
+
+83
+00:07:27,017 --> 00:07:31,097
+It started from a proposal about daily heat-related illness.
+
+84
+00:07:31,246 --> 00:07:34,703
+But that daily, condition-level data is not public.
+
+85
+00:07:34,841 --> 00:07:39,407
+So the project moved to weekly attendance totals from open data.
+
+86
+00:07:39,531 --> 00:07:45,725
+The hypotheses and the main comparisons were named before reading any results.
+
+87
+00:07:46,012 --> 00:07:51,630
+Hypothesis one: weather adds value. Hypothesis two: the model beats the simple baselines.
+
+88
+00:07:51,925 --> 00:07:56,700
+An interim report followed, due on 6 November 2026.
+
+89
+00:07:56,968 --> 00:08:00,345
+The topic change still needs the supervisor's sign-off.
+
+90
+00:08:01,550 --> 00:08:03,446
+Next came the data pipeline.
+
+91
+00:08:03,871 --> 00:08:11,018
+Attendance came from the Public Health Scotland open-data API, and weather and air quality from Open-Meteo.
+
+92
+00:08:11,580 --> 00:08:14,476
+Everything was grouped into Monday-to-Sunday weeks,
+
+93
+00:08:14,541 --> 00:08:17,807
+merged into one dataset of 609 weeks,
+
+94
+00:08:17,868 --> 00:08:22,600
+and frozen at the week ending 18 October 2026.
+
+95
+00:08:23,817 --> 00:08:26,671
+Then the models.
+
+96
+00:08:26,757 --> 00:08:30,414
+Simple baselines first, then GAMs without and with weather, then XGBoost.
+
+97
+00:08:30,790 --> 00:08:36,529
+Testing copied real use: forecast a week, learn the truth, then forecast again.
+
+98
+00:08:36,728 --> 00:08:40,431
+This was repeated over 146 weeks,
+
+99
+00:08:40,494 --> 00:08:44,292
+with statistical tests corrected for making many comparisons.
+
+100
+00:08:44,825 --> 00:08:49,125
+Automated tests prove that the forecasts cannot see the future.
+
+101
+00:08:50,317 --> 00:08:52,043
+Next, digging into why.
+
+102
+00:08:52,511 --> 00:08:55,906
+An ablation test tried the weather variables one at a time.
+
+103
+00:08:56,134 --> 00:09:01,357
+Temperature carried the whole gain. Air quality, humidity and rain added nothing.
+
+104
+00:09:01,563 --> 00:09:07,255
+A placebo test fed the model last year's weather for the same week, and the gain disappeared.
+
+105
+00:09:07,750 --> 00:09:10,702
+So it is the week-specific temperature that helps.
+
+106
+00:09:11,291 --> 00:09:18,445
+With real archived weather forecasts, a temperature-only model did as well as the full weather model, so the tool uses it.
+
+107
+00:09:18,575 --> 00:09:24,951
+That choice was made after seeing the results. The full weather model is the one planned in advance.
+
+108
+00:09:26,150 --> 00:09:27,350
+Then the alerts.
+
+109
+00:09:27,400 --> 00:09:31,670
+High, Medium and Low were defined from the previous 52 weeks.
+
+110
+00:09:32,050 --> 00:09:36,870
+The project measured how often alerts were right, and how many busy weeks they caught.
+
+111
+00:09:37,090 --> 00:09:40,720
+Medium stays watch-only, with no approval step.
+
+112
+00:09:41,340 --> 00:09:47,070
+Next, an independent review of the code and the claims found problems, and they were fixed.
+
+113
+00:09:47,530 --> 00:09:51,420
+These included the wording of the temperature effect and of the alert claims,
+
+114
+00:09:51,770 --> 00:09:57,680
+a look-ahead in a flag rule, hardening of the log, and keeping demo runs out of the real log.
+
+115
+00:09:58,210 --> 00:10:04,990
+A script now confirms that all 112 numbers quoted in the results write-up match the result files.
+
+116
+00:10:06,183 --> 00:10:07,355
+Then the prototype.
+
+117
+00:10:07,765 --> 00:10:09,431
+First a command-line tool,
+
+118
+00:10:09,628 --> 00:10:14,559
+then a local web page with officer login, approval, release and the audit log,
+
+119
+00:10:14,737 --> 00:10:17,109
+and then a guided eight-step tour.
+
+120
+00:10:17,709 --> 00:10:23,302
+The login code and the interface had their own independent reviews, and the findings were fixed.
+
+121
+00:10:23,521 --> 00:10:29,040
+The web page was checked by hand in a browser on 15 November 2026.
+
+122
+00:10:29,210 --> 00:10:36,481
+It runs only on the user's own computer, and uses the Python standard library, with no web framework.
+
+123
+00:10:37,683 --> 00:10:40,834
+In mid-November came ethics and data terms.
+
+124
+00:10:41,175 --> 00:10:48,586
+A lecturer said public data needs evidence that its licence allows the use, and that it is aggregated or anonymised.
+
+125
+00:10:49,162 --> 00:10:58,251
+That evidence was prepared: the Open Government Licence, the Public Health Scotland disclosure protocol, and the Open-Meteo terms.
+
+126
+00:10:58,480 --> 00:11:03,795
+There are no human participants, and the smallest weekly count is 209.
+
+127
+00:11:03,917 --> 00:11:10,380
+Credits were added to the tool's pages. The ethics application itself still has to be submitted.
+
+128
+00:11:10,687 --> 00:11:18,142
+Then packaging and handover. The repository was organised, with short commands, guides and a handover note,
+
+129
+00:11:18,245 --> 00:11:20,387
+and the code was published on GitHub.
+
+130
+00:11:20,714 --> 00:11:30,603
+A fresh copy sets up, passes 18 analysis tests, 97 prototype tests and all 112 number checks, and serves the demo.
+
+131
+00:11:31,817 --> 00:11:34,494
+Along the way, a few choices shaped the tool.
+
+132
+00:11:34,922 --> 00:11:38,548
+Weekly counts, because that is what the open data supports.
+
+133
+00:11:38,710 --> 00:11:45,338
+An explainable model instead of XGBoost, because it can explain each forecast, and it was as good here.
+
+134
+00:11:45,781 --> 00:11:49,782
+Rolling-origin testing, instead of a single train and test split.
+
+135
+00:11:50,247 --> 00:11:56,998
+A standard-library web server instead of Flask or Django, so there is nothing extra to install or audit.
+
+136
+00:11:57,276 --> 00:11:59,957
+A hash-chained log instead of a database.
+
+137
+00:12:00,163 --> 00:12:08,201
+And local only, because a prototype with passwords over plain HTTP must not be reachable from a network.
+
+138
+00:12:09,417 --> 00:12:11,096
+Two honest notes to finish.
+
+139
+00:12:11,226 --> 00:12:18,523
+Part of the code, analysis and draft text in this project was produced with AI assistance, using Claude Code.
+
+140
+00:12:18,814 --> 00:12:23,756
+The university's rules on AI-assisted writing have not yet been checked.
+
+141
+00:12:23,898 --> 00:12:31,824
+And supervisor sign-offs are still outstanding, including the topic change, the hypotheses and the 15% target,
+
+142
+00:12:31,945 --> 00:12:37,934
+the ethics position, and the use of the temperature-only model chosen after seeing the results.
+
+143
+00:12:38,479 --> 00:12:41,920
+This video was made from screenshots of the working demo.
+
+144
+00:12:42,408 --> 00:12:55,571
+Next come the initial prototype on 27 November 2026, the final report on 9 April 2027, and the recorded presentation on 15 April 2027.
+
+145
+00:12:56,783 --> 00:13:01,578
+To sum up. Open data in. A forecast out. A person decides.
+
+146
+00:13:01,650 --> 00:13:03,712
+The code is public on GitHub.
+
+147
+00:13:03,845 --> 00:13:10,571
+Attendance data contains public sector information licensed under the Open Government Licence, version 3.
+
+148
+00:13:11,030 --> 00:13:15,860
+Weather data is by Open-Meteo, under a Creative Commons licence.
+
+149
+00:13:15,960 --> 00:13:21,789
+This is a student research prototype, not endorsed by Public Health Scotland or the NHS.
+
+150
+00:13:22,041 --> 00:13:23,162
+Thank you for watching.
